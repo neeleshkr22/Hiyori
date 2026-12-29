@@ -4,7 +4,7 @@ A private journal for answering a simple question. **What makes a good day for y
 
 Rate your day, write down what happened, and track the habits that matter to you. As the days add up, your calendar and charts make it easier to look back.
 
-[Deploy on Vercel](#deploy-on-vercel) · [Run locally](#run-locally) · [Reminders](#missed-day-reminders) · [Verification](VERIFICATION.md)
+[Run locally](#run-locally) · [Reminders](#missed-day-reminders)
 
 ![Hiyori welcome screen with a desk in a field at sunset](docs/screenshots/home.jpg)
 
@@ -26,26 +26,6 @@ Select a square to revisit a day or fill in a gap. Switch to month view for larg
 
 All screenshots use the built-in demo. **Try demo** works without an account. Changes in the demo last for the browser tab and stay separate from your private journal.
 
-## Deploy on Vercel
-
-1. [Import Hiyori from GitHub](https://vercel.com/new/import?s=https%3A%2F%2Fgithub.com%2Fneeleshkr22%2FHiyori). Select **Next.js** and **Node.js 24.x**. Keep the repository root and the default output directory. The build command is `npm run build`.
-2. Add the variables in the table below to Vercel’s **Production** environment. For an existing installation, copy the values from its private `.env.local`. Keep the same signing keys across deployments. For a new database, follow the local setup and apply migrations first.
-3. Deploy. Register the exact HTTPS origin of the live site in [Neon Auth trusted domains](https://neon.com/docs/auth/guides/configure-domains). Include the scheme and omit the trailing slash. Review the [Neon Auth production checklist](https://neon.com/docs/auth/production-checklist) before inviting users.
-4. Open the live site and register an account. Save an entry and reload. For reminders, enable notifications on that origin and check the scheduled job in Vercel. Changes to environment variables need a new deployment.
-
-| Variable | Purpose |
-| --- | --- |
-| `DATABASE_URL` | Pooled Neon Postgres URL for application queries |
-| `DATABASE_URL_UNPOOLED` | Direct Neon URL for Prisma configuration and migrations |
-| `NEON_AUTH_BASE_URL` | Managed Auth endpoint for this Neon branch |
-| `NEON_AUTH_COOKIE_SECRET` | Stable random signing secret of at least 32 characters |
-| `VAPID_PUBLIC_KEY` | Browser subscription key |
-| `VAPID_PRIVATE_KEY` | Server-only key for signing Web Push requests |
-| `VAPID_SUBJECT` | Public HTTPS contact URL or a `mailto:` contact |
-| `CRON_SECRET` | Random secret authenticating the daily Vercel job |
-
-The last four variables enable push. Without them, the in-app reminder still works. Keep `.env.local` out of Git. Use a separate Neon branch and separate keys for previews. The build generates Prisma Client and does not run migrations against your database.
-
 ## Missed-day reminders
 
 After your first journal entry, leaving yesterday empty brings up **Log yesterday** on the dashboard. You can dismiss the prompt for the current tab or save an entry to clear it.
@@ -65,7 +45,7 @@ Use Node 24, npm, and a Neon project with Postgres and managed Auth. The [Neon C
 npm ci
 ```
 
-For a fresh checkout, create `.env.local` and fill in the first four variables from the table. A new cookie secret can be generated locally with `node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"`. Then run the following commands against the intended database.
+For a fresh checkout, copy `.env.example` to `.env.local` and fill in the database and Neon Auth values. Then run the setup and development commands against the intended database.
 
 ```sh
 npm run reminders:setup
@@ -86,17 +66,4 @@ For the production build, run `npm run build` followed by `npm start`.
 | `server/` | Session checks, user-scoped journal API, Prisma with the pg adapter and reminder delivery |
 | `prisma/` | PostgreSQL schema and migrations |
 | `public/sw.js` | Notification display and click handling |
-| `public/` | [Scene artwork and icons](ARTWORK.md) |
-
-## Tests and screenshots
-
-```sh
-npm test
-node tests/preview.mjs
-node tests/responsive.mjs
-npm run screenshots
-```
-
-The browser checks and screenshots use installed Chrome with Hiyori running at localhost:3000. Screenshots are written to `docs/screenshots/`.
-
-For integration tests use a dedicated Neon branch. `npx tsx tests/delivery.ts` creates temporary rows and exercises the reminder logic with a simulated push transport. `npm run test:e2e` creates a disposable Auth account and requires immediate email/password sessions. It removes the test journal data on success. Use the printed test user ID with `neon neon-auth user delete <id>` to remove the disposable login afterward.
+| `public/` | Scene artwork, icons and static assets |
