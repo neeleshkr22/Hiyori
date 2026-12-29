@@ -1,0 +1,17 @@
+.neon
+node_modules/
+.env.local
+.env
+.env.*
+!.env.example
+.next/
+generated/
+*.tsbuildinfo
+next-env.d.ts
+*.log
+.test-output/
+.vercel/
+*.pem
+*.key
+.envrc
+.DS_Store

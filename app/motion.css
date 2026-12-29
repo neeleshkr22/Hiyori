@@ -1,0 +1,673 @@
+/* Allow the navigation and the browser chrome to share small screens. */
+.sceneBar {
+  bottom: max(24px, 4svh, env(safe-area-inset-bottom));
+}
+.vista .sceneBar .motion {
+  width: 44px;
+  height: 44px;
+}
+.welcomeBar .hamburger {
+  min-height: 44px;
+  min-width: 40px;
+  margin-right: -8px;
+}
+.welcomeBar .signIn {
+  min-height: 42px;
+}
+.welcomeBar .welcomeLinks a {
+  min-height: 44px;
+}
+.welcomeCopy .try {
+  background-color: #142e3391;
+}
+.welcomeActions svg,
+.signIn svg,
+.closing svg,
+.textAction svg {
+  transition: transform 0.3s ease;
+}
+.start:hover svg,
+.signIn:hover svg {
+  transform: translate(2px, -2px);
+}
+.textAction:hover svg {
+  transform: translateX(5px);
+}
+.sceneChoices button {
+  transition:
+    transform 0.3s,
+    opacity 0.4s;
+}
+.sceneChoices button:active {
+  transform: scale(0.93);
+}
+.vista .welcomeBar {
+  padding-top: env(safe-area-inset-top);
+}
+.vista .sky {
+  transition: opacity 0.8s;
+}
+.vista:not(.scene-dusk) .sky {
+  opacity: 0.24;
+}
+.vista.scene-midnight .welcomeCopy {
+  text-shadow: 0 1px 12px #0008;
+}
+.scene-midnight .twilight {
+  background: linear-gradient(
+    #070d1a9e,
+    #0a1428ad 41%,
+    #0916273b 65%,
+    #081b25a8
+  );
+}
+.afterHours li > svg {
+  transition: transform 0.35s;
+}
+.afterHours li:hover > svg {
+  transform: translateY(-2px) rotate(-8deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site:not(.paused) .welcomeBar {
+    animation: fadeIn 0.65s both;
+  }
+  .site:not(.paused) .sceneChoices button[aria-pressed="true"] {
+    animation: pickScene 0.45s ease-out;
+  }
+  .site:not(.paused) .chapter.entered .chapterArt,
+  .site:not(.paused) .chapter.entered .chapterCopy,
+  .site:not(.paused) .chapter.entered li,
+  .site:not(.paused) .faq.entered > div,
+  .site:not(.paused) .closing.entered > *,
+  .site:not(.paused) .content > .panel,
+  .site:not(.paused) .content > .cols,
+  .site:not(.paused) .hero .intro > * {
+    animation: rise 0.65s both cubic-bezier(0.17, 0.72, 0.24, 1);
+  }
+  .site:not(.paused) .chapter.entered li:nth-child(2),
+  .site:not(.paused) .content > .panel:nth-child(2),
+  .site:not(.paused) .hero .intro > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .site:not(.paused) .chapter.entered li:nth-child(3),
+  .site:not(.paused) .content > .cols:nth-child(3),
+  .site:not(.paused) .hero .intro > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .site:not(.paused) .hero .intro > :nth-child(4) {
+    animation-delay: 0.22s;
+  }
+  .site:not(.paused) .faq details[open] p,
+  .site:not(.paused) .welcomeLinks.expanded,
+  .site:not(.paused) dialog[open] {
+    animation: rise 0.3s both ease-out;
+  }
+  .site:not(.paused) dialog[open]::backdrop,
+  .site:not(.paused) .scrollMap {
+    animation: fadeIn 0.33s both;
+  }
+  .site:not(.paused) .trendLine {
+    stroke-dasharray: 1;
+    animation: drawTrend 0.9s ease-out both;
+  }
+  .site:not(.paused) .plot circle {
+    animation: fadeIn 0.5s 0.24s both;
+  }
+  .site:not(.paused) .habit [aria-pressed="true"] svg,
+  .site:not(.paused) .rating [aria-pressed="true"] {
+    animation: pickScene 0.3s ease-out;
+  }
+  .site:not(.paused) .habit i {
+    transition: background-color 0.23s;
+  }
+  .site:not(.paused) button:active:not(:disabled) {
+    scale: 0.97;
+  }
+}
+@keyframes drawTrend {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pickScene {
+  0% {
+    scale: 0.9;
+  }
+  58% {
+    scale: 1.08;
+  }
+  100% {
+    scale: 1;
+  }
+}
+.paused .welcomeCopy > * {
+  animation: none;
+}
+.paused .chapterArt img,
+.paused .chapter li svg {
+  transition: none;
+  transform: none;
+}
+html:has(.landing.paused) {
+  scroll-behavior: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site *,
+  .site *::after {
+    transition-duration: 0s !important;
+  }
+}
+.heatFoot {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.heatFoot .legend {
+  margin-left: auto;
+}
+.changeView {
+  border-radius: 10px;
+  padding: 8px 11px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 13px;
+}
+.changeView svg {
+  width: 16px;
+  height: 16px;
+}
+.heat.monthly .map {
+  grid-template-rows: auto;
+  min-width: 0;
+  max-width: 520px;
+  margin: auto;
+  text-align: center;
+  gap: 7px;
+}
+.monthly .map small {
+  font-size: 12px;
+  align-self: center;
+}
+.monthly .pixel {
+  color: #182929;
+  border-radius: 9px;
+  font-size: 14px;
+  aspect-ratio: auto;
+  min-height: 40px;
+}
+.monthly .pixel[aria-disabled="true"] {
+  opacity: 0.75;
+}
+.monthly .pixel:hover,
+.monthly .pixel:focus-visible {
+  transform: none;
+}
+.dark .monthly .pixel {
+  color: var(--ink);
+}
+.monthly .pixel[data-logged] {
+  color: #15201d;
+}
+.monthly .pixel[data-rating="10"] {color: white}
+.plot svg {
+  touch-action: pan-y;
+}
+.plot path,
+.plot circle {
+  pointer-events: none;
+}
+.plot .trendLine {
+  vector-effect: non-scaling-stroke;
+}
+@media (max-width: 1080px) {
+  .site:not(.landing) header .login {
+    max-width: 140px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .full .row b {
+    min-width: 0;
+  }
+  .full .row {
+    gap: 6px;
+  }
+  .full .row .hint {
+    flex: none;
+  }
+}
+@media (max-width: 850px) {
+  .heat:not(.monthly) .map {
+    min-width: 1420px;
+    gap: 5px;
+  }
+  .heat .scrollMap {
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+  .heat .pixel {
+    border-radius: 5px;
+  }
+  .heat:not(.monthly) .map small:nth-child(-n + 3) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    line-height: 26px;
+    background: var(--card);
+    box-shadow:
+      -6px 0 var(--card),
+      3px 0 var(--card);
+  }
+  .heat .year button,
+  .habits .icon,
+  .modal .close {
+    width: 38px;
+    height: 40px;
+  }
+  .heat .year {
+    gap: 2px;
+  }
+  .heatFoot {
+    gap: 10px;
+  }
+  .heat .changeView {
+    min-height: 40px;
+  }
+  .site:not(.landing) .content {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .site .days button {
+    width: min(39px, 9vw);
+    height: 39px;
+  }
+  .week {
+    font-size: 14px;
+  }
+  .site .stack input,
+  .site .stack textarea,
+  .site select,
+  .site .tools input {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  .tools select {
+    font-size: 14px;
+  }
+  .stack select,
+  .stack input[type="date"] {
+    min-width: 0;
+    max-width: 100%;
+    appearance: none;
+  }
+  .stack textarea {
+    min-height: 104px;
+  }
+  .site dialog {
+    max-height: calc(100dvh - 28px);
+    overscroll-behavior: contain;
+  }
+  .modal .primary,
+  .stack .sub {
+    min-height: 44px;
+  }
+  .modal .row:has(.danger) {
+    flex-wrap: wrap;
+  }
+  .rating button {
+    height: 42px;
+  }
+  .site .hero {
+    height: auto;
+    min-height: 355px;
+    display: flex;
+    align-items: center;
+    padding-block: 32px;
+  }
+  .site .hero h1 {
+    font-size: clamp(32px, 6.1vw, 40px);
+  }
+  .site .hero p {
+    max-width: 60%;
+  }
+  .site .hero .intro {
+    height: auto;
+  }
+  .site .hero .heroActions {
+    flex-wrap: wrap;
+  }
+  .motion {
+    width: 42px;
+    height: 42px;
+  }
+  .site .switch button {
+    padding: 9px 11px;
+  }
+}
+@media (max-width: 720px) {
+  .site:not(.landing) .top {
+    padding-top: env(safe-area-inset-top);
+    height: calc(64px + env(safe-area-inset-top));
+  }
+  .site .hero {
+    min-height: 335px;
+  }
+  .hero .heroActions {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero .heroActions .demo {
+    margin: 0;
+  }
+  .site .hero .intro {
+    padding-bottom: 40px;
+  }
+  .site .year {
+    font-size: 13px;
+  }
+  .year button svg {
+    width: 15px;
+    height: 15px;
+  }
+  .site .heatFoot .legend {
+    margin-left: auto;
+    gap: 3px;
+  }
+  .site .heatFoot .legend i {
+    width: 11px;
+    height: 11px;
+  }
+  .heat > .row:first-child {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .site .heatFoot span {
+    margin-left: auto;
+  }
+  .heat .heatFoot .legend {
+    flex-basis: 100%;
+    justify-content: center;
+  }
+  .site .sceneChoices button {
+    height: 40px;
+    width: 54px;
+  }
+  .site .discover {
+    bottom: 56px;
+  }
+  .landing .welcomeBar .entryLinks {
+    gap: 9px;
+  }
+  .landing .welcomeBar .signIn {
+    min-height: 39px;
+  }
+  .landing .chapter {
+    padding-block: 48px;
+  }
+  .chapterCopy li {
+    gap: 16px;
+  }
+  .site .faq summary {
+    font-size: 16px;
+  }
+  .site .welcomeCopy .welcomeActions {
+    max-width: 100%;
+  }
+  .site .welcomeCopy .welcomeActions button {
+    white-space: nowrap;
+  }
+  .site .welcomeCopy h1 {
+    text-wrap: balance;
+  }
+  .modal .metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .modal .metrics label {
+    white-space: nowrap;
+  }
+  .modal .metrics input {
+    padding-inline: 8px;
+  }
+  .stack .primary {
+    padding: 0 13px;
+    font-size: 14px;
+  }
+  .site .journalRow p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 480px) {
+  .stack textarea[rows] {height:clamp(94px,14dvh,124px)}
+  .stack:has(.rating) > .row:last-child {
+    position: sticky;
+    bottom: -1px;
+    background: var(--card);
+    box-shadow: 0 8px 0 0 var(--card);
+    padding: 8px 0;
+    margin-block: -4px -8px;
+  }
+  .site .rating {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+  }
+  .site .rating button {
+    height: 40px;
+  }
+  .site .rating + .row {
+    display: none;
+  }
+  .stack .row:has(+ .rating) {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .site .switch button {
+    padding: 8px 9px;
+  }
+  .site .trend .row:first-child {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .site .heat h2 {
+    font-size: 17px;
+  }
+  .site .monthly h2 {
+    font-size: 16px;
+  }
+  .site .monthly h2 svg {
+    display: none;
+  }
+  .site .heat .year button {
+    width: 32px;
+  }
+  .site .days {
+    gap: 1px;
+  }
+  .site .days button {
+    width: min(38px, 8.6vw);
+  }
+  .site .hero .date {
+    font-size: 12px;
+  }
+  .site .hero .intro {
+    padding-bottom: 32px;
+  }
+  .site .hero .heroActions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .site .hero .demo {
+    min-height: 24px;
+  }
+  .modal .metrics label svg {
+    width: 13px;
+  }
+  .site .modal .metrics label {
+    font-size: 12px;
+  }
+}
+@media (max-width: 374px) {
+  .site .heat .year button {
+    width: 28px;
+  }
+  .site .heat h2 svg {
+    display: none;
+  }
+  .site .trend h2 {
+    font-size: 16px;
+  }
+  .site .trend h2 svg {
+    display: none;
+  }
+  .site .welcomeCopy h1 {
+    font-size: 40px;
+  }
+  .site .welcomeCopy p {
+    font-size: 14px;
+  }
+  .site .welcomeCopy .welcomeActions button {
+    padding-inline: 13px;
+    gap: 6px;
+    min-height: 44px;
+  }
+  .landing {
+    --margin: 16px;
+  }
+  .site .stat {
+    gap: 6px;
+    padding-left: 8px;
+  }
+  .site .statIcon {
+    width: 31px;
+    height: 34px;
+  }
+  .site .hero h1 {
+    font-size: 30px;
+  }
+  .site .year {
+    font-size: 12px;
+  }
+  .monthly .map {
+    gap: 5px;
+  }
+  .site .stack .danger {
+    font-size: 13px;
+  }
+  .site .modal .row:has(.danger) {
+    gap: 5px;
+  }
+  .site .metrics label svg {
+    display: none;
+  }
+  .site .modal {
+    padding-inline: 14px;
+  }
+  .modal .stack {
+    gap: 12px;
+  }
+  .site .modal h2 {
+    font-size: 20px;
+  }
+  .site .tools select {
+    font-size: 13px;
+    max-width: 110px;
+  }
+}
+@media (max-height: 630px) and (orientation: portrait) {
+  .landing .welcomeBar {height: 62px}
+  .landing .welcomeCopy {top: 31.5%}
+  .landing .welcomeCopy h1 {font-size: clamp(36px, 6.8svh, 42px)}
+  .landing .welcomeCopy p {font-size:14px;margin:10px auto 13px}
+  .landing .sceneBar {bottom: max(17px,env(safe-area-inset-bottom))}
+  .landing .discover {bottom:48px}
+  .landing .verticalMotto {font-size:12px}
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .landing .vista {
+    min-height: 350px;
+    height: max(350px, 100svh);
+  }
+  .landing .welcomeBar {
+    height: 55px;
+  }
+  .landing .welcomeBar .brand {
+    font-size: 24px;
+  }
+  .landing .brand img {
+    width: 30px;
+  }
+  .welcomeLinks a,
+  .signIn {
+    font-size: 13px;
+  }
+  .landing .signIn {
+    height: 34px;
+    min-height: 34px;
+  }
+  .landing .welcomeCopy {
+    top: 33%;
+    transform: translateY(-50%);
+    padding-inline: 4px;
+  }
+  .landing .welcomeCopy h1 {
+    font-size: clamp(30px, 8svh, 44px);
+    line-height: 1.1;
+  }
+  .landing .welcomeCopy h1 em {
+    display: inline;
+  }
+  .landing .welcomeCopy p {
+    font-size: 13px;
+    line-height: 1.3;
+    max-width: none;
+    margin: 7px 0 10px;
+  }
+  .landing .wideBreak {
+    display: none;
+  }
+  .landing .welcomeActions button {
+    height: 35px;
+    font-size: 13px;
+    padding-inline: 15px;
+  }
+  .landing .sceneBar {
+    bottom: 12px;
+  }
+  .landing .sceneBar button {
+    height: 33px;
+    width: 48px;
+  }
+  .landing .sceneBar .motion {
+    width: 36px;
+    height: 36px;
+  }
+  .landing .verticalMotto {
+    display: none;
+  }
+  .landing .discover {
+    bottom: 0;
+    font-size: 11px;
+    gap: 0;
+  }
+  .landing .scenery picture img {
+    object-position: center 55%;
+  }
+  .landing .scenery picture:nth-child(2) img {
+    object-position: center 74%;
+  }
+  .landing .welcomeLinks.expanded {
+    top: 51px;
+  }
+}

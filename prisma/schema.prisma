@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Day {
+  owner     String
+  date      String   @db.VarChar(10)
+  score     Int
+  notes     String
+  sleep     Float?
+  focus     Int?
+  movement  Int?
+  updatedAt DateTime @updatedAt
+
+  @@id([owner, date])
+  @@map("hiyori_days")
+}
+
+model Habit {
+  id        String    @id @default(uuid())
+  owner     String
+  name      String
+  createdAt DateTime  @default(now())
+  checks    CheckIn[]
+
+  @@unique([owner, name])
+  @@map("hiyori_habits")
+}
+
+model CheckIn {
+  habitId String
+  date    String @db.VarChar(10)
+  habit   Habit  @relation(fields: [habitId], references: [id], onDelete: Cascade)
+
+  @@id([habitId, date])
+  @@map("hiyori_checks")
+}
+
+model Share {
+  owner String @id
+  token String @unique @default(uuid())
+
+  @@map("hiyori_shares")
+}
+
+model Reminder {
+  id        String   @id @default(uuid())
+  owner     String
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  timeZone  String
+  enabledAt DateTime @default(now())
+  lastDate  String?  @db.VarChar(10)
+
+  @@index([owner])
+  @@map("hiyori_reminders")
+}
