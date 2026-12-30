@@ -465,9 +465,6 @@ html:has(.landing.paused) {
   .site .rating button {
     height: 40px;
   }
-  .site .rating + .row {
-    display: none;
-  }
   .stack .row:has(+ .rating) {
     flex-wrap: wrap;
     gap: 4px;

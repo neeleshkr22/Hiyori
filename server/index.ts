@@ -80,6 +80,7 @@ const date = z.iso
 const entry = z.object({
   date,
   score: z.int().min(1).max(10),
+  autoRated: z.boolean().default(false),
   notes: z.string().max(10000),
   sleep: z.number().min(0).max(24).nullable(),
   focus: z.int().min(0).max(1440).nullable(),

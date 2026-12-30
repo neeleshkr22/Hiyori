@@ -788,6 +788,13 @@ textarea {
 .rating {
   margin: 12px 0 7px;
 }
+.ratingHint {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  margin-top: 10px;
+}
 .rating button {
   height: 38px;
   border-radius: 9px;

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import {
   X,
   Feather,
+  Sparkles,
   Trash2,
   Moon,
   Timer,
@@ -11,6 +12,7 @@ import {
 } from "lucide-react";
 import { createAuthClient } from "@neon/auth/next";
 import { shift, type Entry } from "../lib/life";
+import { suggestRating } from "../lib/rating";
 import { palette } from "./charts";
 export const auth = createAuthClient();
 
@@ -234,7 +236,18 @@ export function Editor({
   login: () => void;
 }) {
   const day = days.find((d) => d.date === date);
-  const [score, setScore] = useState(day?.score || 0);
+  const [notes, setNotes] = useState(day?.notes ?? "");
+  const [automatic, setAutomatic] = useState(day ? !!day.autoRated : true);
+  const [manual, setManual] = useState(day && !day.autoRated ? day.score : 0);
+  const suggestion =
+    day?.autoRated && notes.trim() === day.notes
+      ? day.score
+      : suggestRating(notes);
+  const score = automatic ? (suggestion ?? 0) : manual;
+  function rate(value: number) {
+    setManual(value);
+    setAutomatic(false);
+  }
   const [confirm, setConfirm] = useState(false);
   const previous = days.find((d) => d.date === shift(date, -1));
   return (
@@ -242,13 +255,15 @@ export function Editor({
       className="stack"
       onSubmit={(e) => {
         e.preventDefault();
+        if (!score || busy) return;
         const data = new FormData(e.currentTarget);
         const number = (key: string) =>
           data.get(key) ? Number(data.get(key)) : null;
         submit(
           {
             date,
-            notes: String(data.get("notes")).trim(),
+            notes: notes.trim(),
+            autoRated: automatic,
             score,
             sleep: number("sleep"),
             focus: number("focus"),
@@ -289,45 +304,72 @@ export function Editor({
           }}
         />
       </label>
+      <label>
+        Journal
+        <textarea
+          name="notes"
+          rows={4}
+          placeholder="What happened today? How did it feel?"
+          maxLength={10000}
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+        />
+      </label>
       <div>
         <div className="row">
-          <b>How was your day?</b>
-          <span className="hint">
-            {score && previous
-              ? (score > previous.score ? "+" : "") +
-                (score - previous.score) +
-                " vs. yesterday"
-              : "Rate 1–10"}
-          </span>
+          <b>Day rating{score ? " · " + score + "/10" : ""}</b>
+          <div className="switch" role="group" aria-label="Rating mode">
+            <button
+              type="button"
+              aria-pressed={automatic}
+              onClick={() => setAutomatic(true)}
+            >
+              <Sparkles size={14} aria-hidden /> Auto
+            </button>
+            <button
+              type="button"
+              aria-pressed={!automatic}
+              onClick={() => rate(manual || score)}
+            >
+              Manual
+            </button>
+          </div>
         </div>
-        <div className="rating">
+        <div
+          className="rating"
+          role="group"
+          aria-label="Day rating from 1 to 10"
+        >
           {palette.slice(1).map((color, i) => (
             <button
               type="button"
               key={color}
               style={{ background: color }}
               aria-pressed={score === i + 1}
-              onClick={() => setScore(i + 1)}
+              onClick={() => rate(i + 1)}
             >
               {i + 1}
             </button>
           ))}
         </div>
-        <div className="row hint">
-          <span>Difficult</span>
-          <span>Wonderful</span>
+        <div className="ratingHint hint" role="status">
+          <span>
+            {automatic
+              ? suggestion
+                ? "Tone suggests " + suggestion + "/10 · Tap to override"
+                : "Write for an auto rating or pick a number."
+              : suggestion
+                ? "Tone suggests " + suggestion + "/10"
+                : "1 is difficult · 10 is wonderful"}
+          </span>
+          {!!score && previous && (
+            <span>
+              {score > previous.score ? "+" : ""}
+              {score - previous.score} vs. yesterday
+            </span>
+          )}
         </div>
       </div>
-      <label>
-        Journal
-        <textarea
-          name="notes"
-          rows={5}
-          placeholder="What happened today? What would you like to remember?"
-          maxLength={10000}
-          defaultValue={day?.notes}
-        />
-      </label>
       <div className="metrics">
         {(
           [

@@ -18,11 +18,14 @@ Select a square to revisit a day or fill in a gap. Switch to month view for larg
 | --- | --- | --- |
 | ![Journal editor with a rating and a short note](docs/screenshots/journal.jpg) | ![Weekly habit tracker](docs/screenshots/habits.jpg) | ![Dark mode rating chart](docs/screenshots/insights.jpg) |
 
-- **Journal** · Rate a day from 1 to 10, add notes and track sleep, focus and exercise. Search by date, text or rating.
+- **Journal** · Write a note and track sleep, focus and exercise. Search by date, text or rating.
+- **Day rating** · New entries start in **Auto**. As you type, your browser estimates a score from 1 to 10 using words, emoji and nearby negations. Pick any number to switch to **Manual**, even without a note. Tap **Auto** to resume suggestions. Each entry remembers your choice. Older ratings stay manual.
 - **Habits** · Set your own routines and review check-ins one week at a time.
 - **Insights** · Compare 7, 30 or 90 days and revisit your highest and lowest ratings.
 - **Privacy** · Entries are private by default. A revocable link under **Insights → Share** exposes dates, scores and streaks across all years. Notes, habits and other metrics remain private.
 - **Portability** · Download your journal and habit history as JSON from the account menu.
+
+Scoring runs locally without an external AI service. It works best in English, recognizes some Hinglish, and can miss sarcasm or context. Text without a clear signal starts at 5. Only the score you save counts toward your charts.
 
 All screenshots use the built-in demo. **Try demo** works without an account. Changes in the demo last for the browser tab and stay separate from your private journal.
 

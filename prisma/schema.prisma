@@ -11,6 +11,7 @@ model Day {
   owner     String
   date      String   @db.VarChar(10)
   score     Int
+  autoRated Boolean  @default(false)
   notes     String
   sleep     Float?
   focus     Int?

@@ -13,6 +13,7 @@ try {
   });
   const button = (name) => page.getByRole("button", { name, exact: true });
   const capture = async (file) => {
+    if (process.argv[2] && file !== process.argv[2]) return;
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(1200);
     await page.screenshot({
@@ -29,11 +30,10 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload({ waitUntil: "networkidle" });
   await button("Log today").click();
-  await button("8").click();
   await page
     .locator("textarea")
     .fill(
-      "Read outside before work, then took the long way home. I’d like to make time for another walk tomorrow.",
+      "Read outside before work, then took the long way home. I felt happy watching the sunset from the bridge.",
     );
   await page.locator("[name=sleep]").fill("7.5");
   await page.locator("[name=focus]").fill("90");
@@ -47,7 +47,7 @@ try {
   await button("Insights").click();
   await page.locator(".trend").first().getByText("7D").click();
   await capture("insights");
-  console.log("Saved five demo screenshots in " + destination);
+  console.log("Saved demo screenshots in " + destination);
 } finally {
   await browser.close();
 }

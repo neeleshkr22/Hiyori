@@ -1,0 +1,1 @@
+ALTER TABLE "hiyori_days" ADD COLUMN "autoRated" BOOLEAN NOT NULL DEFAULT false;

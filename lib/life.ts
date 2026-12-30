@@ -1,6 +1,7 @@
 export type Entry = {
   date: string;
   score: number;
+  autoRated: boolean;
   notes: string;
   sleep: number | null;
   focus: number | null;
@@ -74,6 +75,7 @@ export function sample(today: string): Life {
     days.push({
       date,
       score,
+      autoRated: false,
       notes:
         notes[
           n < 3

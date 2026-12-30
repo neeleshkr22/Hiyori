@@ -10,7 +10,8 @@ const page = await browser.newPage();
 const button = (name) => page.getByRole("button", { name, exact: true });
 const email = "hiyori-" + randomUUID() + "@example.com";
 const password = randomUUID() + "Az1!";
-const text = "Walked to the sea " + randomUUID();
+const text =
+  "An amazing walk to the sea. I felt happy and grateful! " + randomUUID();
 const request = page.request;
 page.setDefaultTimeout(25000);
 page.on("pageerror", (e) => console.error(e.message.slice(0, 200)));
@@ -60,8 +61,10 @@ try {
   console.log("Neon disposable auth user ID for cleanup", session.user.id);
   assert.equal((await getData()).days.length, 0);
   console.log("PASS Neon Auth signup and fresh private journal");
-  await button("8").click();
+  assert.equal(await button("Auto").getAttribute("aria-pressed"), "true");
+  assert.ok(await button("Save entry").isDisabled());
   await page.locator("textarea").fill(text);
+  assert.equal(await button("10").getAttribute("aria-pressed"), "true");
   await page.locator("[name=sleep]").fill("7.5");
   await page.locator("[name=focus]").fill("90");
   await page.locator("[name=movement]").fill("45");
@@ -85,13 +88,16 @@ try {
   assert.deepEqual(day, {
     date: day.date,
     notes: text,
-    score: 8,
+    score: 10,
+    autoRated: true,
     sleep: 7.5,
     focus: 90,
     movement: 45,
   });
   assert.deepEqual(data.habits[0].checks, [day.date]);
-  console.log("PASS Neon Postgres entry, metrics and habit survived reload");
+  console.log(
+    "PASS Neon Postgres automatic rating, metrics and habit survived reload",
+  );
   await button("Tester").click();
   await button("Missed-day reminders").click();
   await page
@@ -164,10 +170,14 @@ try {
   }
   console.log("PASS missed-day prompt and backfill");
   await button("Edit today").click();
+  assert.equal(await button("Auto").getAttribute("aria-pressed"), "true");
   await button("9").click();
+  assert.equal(await button("Manual").getAttribute("aria-pressed"), "true");
   await button("Save entry").click();
   await page.locator("dialog").waitFor({ state: "hidden" });
-  assert.equal((await getData()).days[0].score, 9);
+  const edited = (await getData()).days[0];
+  assert.equal(edited.score, 9);
+  assert.equal(edited.autoRated, false);
   await button("Insights").click();
   await button("Share").click();
   await button("Create link").click();
@@ -200,6 +210,9 @@ try {
   assert.equal((await getData()).days[0].notes, text);
   console.log("PASS sign-in restores saved journal");
   await button("Edit today").click();
+  assert.equal(await button("Manual").getAttribute("aria-pressed"), "true");
+  assert.equal(await button("9").getAttribute("aria-pressed"), "true");
+  console.log("PASS manual override survived sign-out and sign-in");
   await button("Delete").click();
   await button("Confirm delete").click();
   await button("Log today").waitFor();

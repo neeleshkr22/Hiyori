@@ -63,8 +63,26 @@ try {
   );
   await button("Toggle theme").click();
   await button("Log today").click();
+  const pressed = async (name) =>
+    assert.equal(await button(name).getAttribute("aria-pressed"), "true");
+  const draft = page.locator("textarea");
+  await pressed("Auto");
+  await draft.fill("Amazing day, I felt happy and grateful!");
+  await pressed("10");
+  await draft.fill("Awful day. Stressed and exhausted.");
+  await pressed("1");
+  await page.screenshot({ path: ".test-output/ratings.png" });
   await button("7").click();
-  await page.locator("textarea").fill("Testing mobile demo journal");
+  await pressed("Manual");
+  await draft.fill("Testing mobile demo journal");
+  await pressed("7");
+  await button("Auto").click();
+  await pressed("5");
+  await button("Manual").click();
+  await pressed("7");
+  console.log(
+    "PASS mobile live ratings, manual override and switching back to Auto",
+  );
   await button("Save entry").click();
   await button("Edit today").waitFor();
   await button("Journal").click();

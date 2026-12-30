@@ -23,7 +23,7 @@ const scenes = [
 const steps = [
   [
     "Rate your day",
-    "Give today a score from 1 to 10. A single number is enough to start your year in pixels.",
+    "Write a few lines and Hiyori suggests a score from 1 to 10 based on your tone. You can always pick your own.",
   ],
   [
     "Write what mattered",
